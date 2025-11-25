@@ -14,7 +14,7 @@ next:
         push rcx
         call print_achar
         pop rcx
-        inc	byte [achar]
+        inc byte [achar]
         loop next
         ret
 
@@ -22,10 +22,12 @@ _main:                                 ; tell linker entry point
         mov rcx, 80
         call next
 
-        mov	rax, 0x2000001             ; system call number (sys_exit)
+        mov rax, 0x2000001             ; system call number (sys_exit)
         mov rdi, 0
         syscall                        ; call kernel
 
         section .data
 achar:
-        dd '0'
+        db '0'
+op:
+        db  12
